@@ -50,6 +50,15 @@ Each transform ships with its own fixture corpus.
 
 The codemods cover the mechanical part. You still do, by hand: the auth config body (providers, the database adapter, callbacks → hooks), the `signIn`/`signOut` **argument** shapes, the database schema + the **user-data migration** (password hashes carry over if Better Auth is configured to verify the same hashing scheme, e.g. bcrypt for a Clerk export; otherwise plan a reset), the API route move, the `.env` file edits, and middleware → a server-side `requireSession`. Step-by-step guides for each live at [betterauth.app](https://betterauth.app/?utm_source=github&utm_medium=ship-kit-migrate).
 
+## Guides
+
+Step-by-step write-ups for the parts the codemods leave to you, and for what comes after the migration:
+
+- [Migrating from NextAuth to Better Auth in Next.js](https://betterauth.app/blog/migrating-from-nextauth-to-better-auth/)
+- [Moving off Clerk to Better Auth](https://betterauth.app/blog/migrating-from-clerk-to-better-auth/)
+- [Better Auth + Stripe: organization subscriptions and per-seat billing](https://betterauth.app/blog/better-auth-stripe-subscriptions-nextjs/)
+- [Building an admin dashboard with Better Auth: roles, bans, impersonation](https://betterauth.app/blog/better-auth-admin-dashboard-nextjs/)
+
 ## Tests
 
 ```bash
